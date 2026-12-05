@@ -123,6 +123,11 @@ h3 {
   background: var(--bg);
 }
 
+.button.small {
+  padding: 3px 10px;
+  font-size: 0.8rem;
+}
+
 .button.link,
 button.link {
   border: none;
@@ -281,6 +286,48 @@ label.checkbox {
   border-radius: 4px;
   background: var(--accent);
   color: white;
+}
+
+/* formulaire recette */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 680px;
+}
+
+.form .row {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.form .actions {
+  justify-content: flex-end;
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px 14px;
+}
+
+legend {
+  font-size: 0.9rem;
+  padding: 0 4px;
+}
+
+.ingredient-line {
+  display: flex;
+  gap: 8px;
+}
+
+.ingredient-line select {
+  flex: 1;
 }
 
 /* modale de confirmation */
