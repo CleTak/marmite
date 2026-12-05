@@ -4,11 +4,13 @@ import Button from '../components/Button';
 import DataTable from '../components/DataTable';
 import ConfirmModal from '../components/ConfirmModal';
 import RecipeForm from './RecipeForm';
+import RecipeDetail from './RecipeDetail';
 
 export default function Recipes({ user }) {
   const [recipes, setRecipes] = useState();
   const [search, setSearch] = useState('');
   const [onlyMine, setOnlyMine] = useState(false);
+  const [selected, setSelected] = useState(null);
   const [editItem, setEditItem] = useState(null);
   const [toDelete, setToDelete] = useState(null);
   const [error, setError] = useState(null);
@@ -21,8 +23,9 @@ export default function Recipes({ user }) {
     return recipe.userId === user.id || user.role === 'admin';
   }
 
-  function handleSaved() {
+  function handleSaved(recipe) {
     setEditItem(null);
+    setSelected(recipe);
     // on recharge la liste
     api('/recipes?search=' + encodeURIComponent(search) + '&mine=' + onlyMine).then(setRecipes);
   }
@@ -31,6 +34,7 @@ export default function Recipes({ user }) {
     try {
       await api('/recipes/' + toDelete.id, 'DELETE');
       setRecipes((oldRecipes) => oldRecipes.filter((r) => r.id !== toDelete.id));
+      setSelected(null);
     } catch (err) {
       setError(err.message);
     }
@@ -38,7 +42,15 @@ export default function Recipes({ user }) {
   }
 
   const columns = [
-    { key: 'title', label: 'Recette' },
+    {
+      key: 'title',
+      label: 'Recette',
+      render: (recipe) => (
+        <button className="link" onClick={() => setSelected(recipe)}>
+          {recipe.title}
+        </button>
+      ),
+    },
     { key: 'prepTime', label: 'Temps', render: (recipe) => (recipe.prepTime ? recipe.prepTime + ' min' : '-') },
     { key: 'owner', label: 'Auteur', render: (recipe) => (recipe.userId === user.id ? 'moi' : recipe.owner.username) },
     {
@@ -53,6 +65,16 @@ export default function Recipes({ user }) {
   let content;
   if (editItem) {
     content = <RecipeForm recipe={editItem} onSaved={handleSaved} onCancel={() => setEditItem(null)} />;
+  } else if (selected) {
+    content = (
+      <RecipeDetail
+        recipe={selected}
+        canEdit={canEdit(selected)}
+        onBack={() => setSelected(null)}
+        onEdit={setEditItem}
+        onDelete={setToDelete}
+      />
+    );
   } else {
     content = (
       <>

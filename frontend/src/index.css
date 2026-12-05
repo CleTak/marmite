@@ -330,6 +330,46 @@ legend {
   flex: 1;
 }
 
+/* fiche recette */
+
+.back {
+  margin-bottom: 16px;
+}
+
+.recipe-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.recipe-head p {
+  margin: 4px 0 0;
+}
+
+.recipe-body {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.ingredients {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.ingredients li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.instructions {
+  white-space: pre-line;
+}
+
 /* modale de confirmation */
 
 .modal {
