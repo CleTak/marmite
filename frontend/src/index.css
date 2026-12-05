@@ -283,6 +283,25 @@ label.checkbox {
   color: white;
 }
 
+/* modale de confirmation */
+
+.modal {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 420px;
+  color: var(--text);
+}
+
+.modal::backdrop {
+  background: rgba(40, 30, 20, 0.35);
+}
+
+.modal .actions {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
 /* connexion */
 
 .login {

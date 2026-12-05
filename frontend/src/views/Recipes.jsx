@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { api } from '../api';
 import Button from '../components/Button';
 import DataTable from '../components/DataTable';
+import ConfirmModal from '../components/ConfirmModal';
 
 export default function Recipes({ user }) {
   const [recipes, setRecipes] = useState();
   const [search, setSearch] = useState('');
   const [onlyMine, setOnlyMine] = useState(false);
+  const [toDelete, setToDelete] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -17,14 +19,14 @@ export default function Recipes({ user }) {
     return recipe.userId === user.id || user.role === 'admin';
   }
 
-  async function handleDelete(recipe) {
-    if (!window.confirm(`Supprimer la recette ${recipe.title} ?`)) return;
+  async function handleDelete() {
     try {
-      await api('/recipes/' + recipe.id, 'DELETE');
-      setRecipes((oldRecipes) => oldRecipes.filter((r) => r.id !== recipe.id));
+      await api('/recipes/' + toDelete.id, 'DELETE');
+      setRecipes((oldRecipes) => oldRecipes.filter((r) => r.id !== toDelete.id));
     } catch (err) {
       setError(err.message);
     }
+    setToDelete(null);
   }
 
   const columns = [
@@ -64,8 +66,14 @@ export default function Recipes({ user }) {
         rows={recipes}
         emptyText="Aucune recette trouvée."
         actions={(recipe) =>
-          canEdit(recipe) && <Button content="Supprimer" className="danger" onClick={() => handleDelete(recipe)} />
+          canEdit(recipe) && <Button content="Supprimer" className="danger" onClick={() => setToDelete(recipe)} />
         }
+      />
+
+      <ConfirmModal
+        message={toDelete && `Supprimer la recette ${toDelete.title} ?`}
+        onConfirm={handleDelete}
+        onCancel={() => setToDelete(null)}
       />
     </section>
   );

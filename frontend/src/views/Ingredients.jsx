@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../api';
 import Button from '../components/Button';
 import DataTable from '../components/DataTable';
+import ConfirmModal from '../components/ConfirmModal';
 
 const CATEGORIES = ['Fruits et légumes', 'Viande et poisson', 'Frais', 'Épicerie', 'Boissons', 'Autre'];
 const DEFAULT_ITEM = { name: '', category: 'Autre' };
@@ -20,6 +21,7 @@ export default function Ingredients({ user }) {
   const [ingredients, setIngredients] = useState();
   const [addItem, setAddItem] = useState(DEFAULT_ITEM);
   const [editItem, setEditItem] = useState(null);
+  const [toDelete, setToDelete] = useState(null);
   const [error, setError] = useState(null);
   const isAdmin = user.role === 'admin';
 
@@ -59,14 +61,14 @@ export default function Ingredients({ user }) {
     }
   }
 
-  async function handleDelete(ingredient) {
-    if (!window.confirm(`Supprimer ${ingredient.name} ?`)) return;
+  async function handleDelete() {
     try {
-      await api('/ingredients/' + ingredient.id, 'DELETE');
-      setIngredients((oldIngredients) => oldIngredients.filter((i) => i.id !== ingredient.id));
+      await api('/ingredients/' + toDelete.id, 'DELETE');
+      setIngredients((oldIngredients) => oldIngredients.filter((i) => i.id !== toDelete.id));
     } catch (err) {
       setError(err.message);
     }
+    setToDelete(null);
   }
 
   const isEditing = (row) => editItem && editItem.id === row.id;
@@ -98,7 +100,7 @@ export default function Ingredients({ user }) {
     return (
       <>
         <Button content="Modifier" onClick={() => setEditItem({ ...row })} />
-        <Button content="Supprimer" className="danger" onClick={() => handleDelete(row)} />
+        <Button content="Supprimer" className="danger" onClick={() => setToDelete(row)} />
       </>
     );
   }
@@ -122,6 +124,12 @@ export default function Ingredients({ user }) {
         rows={ingredients}
         actions={isAdmin ? renderActions : null}
         emptyText="Pas encore d'ingrédients."
+      />
+
+      <ConfirmModal
+        message={toDelete && `Supprimer "${toDelete.name}" ? Il sera retiré de toutes les recettes.`}
+        onConfirm={handleDelete}
+        onCancel={() => setToDelete(null)}
       />
     </section>
   );
