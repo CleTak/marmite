@@ -24,5 +24,9 @@ export async function api(path, method = 'GET', body) {
     throw new Error(message);
   }
 
+  // DELETE renvoie 204 sans contenu
+  if (response.status === 204) {
+    return null;
+  }
   return response.json();
 }

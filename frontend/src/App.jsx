@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 import Button from './components/Button';
 import Login from './views/Login';
+import Ingredients from './views/Ingredients';
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token'));
   const [user, setUser] = useState(null);
+  const [page, setPage] = useState('ingredients');
 
   useEffect(() => {
     if (!token) return;
@@ -34,19 +36,32 @@ function App() {
   if (!token) return <Login onLogin={login} />;
   if (!user) return <p className="loading">Chargement...</p>;
 
+  const isAdmin = user.role === 'admin';
+  const pages = [{ key: 'ingredients', label: 'Ingrédients' }];
+
   return (
     <>
       <header className="header">
         <span className="logo">Marmite</span>
+        <nav>
+          {pages.map((item) => (
+            <Button
+              key={item.key}
+              content={item.label}
+              className={page === item.key ? 'nav active' : 'nav'}
+              onClick={() => setPage(item.key)}
+            />
+          ))}
+        </nav>
         <div className="header-user">
           <span>{user.username}</span>
-          {user.role === 'admin' && <span className="badge">admin</span>}
+          {isAdmin && <span className="badge">admin</span>}
           <Button content="Déconnexion" onClick={logout} />
         </div>
       </header>
 
       <main className="container">
-        <h2>Bienvenue !</h2>
+        {page === 'ingredients' && <Ingredients user={user} />}
       </main>
     </>
   );
