@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { api } from './api';
 import Button from './components/Button';
 import Login from './views/Login';
+import Recipes from './views/Recipes';
 import Ingredients from './views/Ingredients';
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token'));
   const [user, setUser] = useState(null);
-  const [page, setPage] = useState('ingredients');
+  const [page, setPage] = useState('recipes');
 
   useEffect(() => {
     if (!token) return;
@@ -31,13 +32,17 @@ function App() {
     localStorage.removeItem('token');
     setToken(null);
     setUser(null);
+    setPage('recipes');
   }
 
   if (!token) return <Login onLogin={login} />;
   if (!user) return <p className="loading">Chargement...</p>;
 
   const isAdmin = user.role === 'admin';
-  const pages = [{ key: 'ingredients', label: 'Ingrédients' }];
+  const pages = [
+    { key: 'recipes', label: 'Recettes' },
+    { key: 'ingredients', label: 'Ingrédients' },
+  ];
 
   return (
     <>
@@ -61,6 +66,7 @@ function App() {
       </header>
 
       <main className="container">
+        {page === 'recipes' && <Recipes user={user} />}
         {page === 'ingredients' && <Ingredients user={user} />}
       </main>
     </>
