@@ -5,6 +5,7 @@ import Login from './views/Login';
 import Recipes from './views/Recipes';
 import Ingredients from './views/Ingredients';
 import ShoppingLists from './views/ShoppingLists';
+import Users from './views/Users';
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token'));
@@ -45,6 +46,7 @@ function App() {
     { key: 'ingredients', label: 'Ingrédients' },
     { key: 'lists', label: 'Mes listes' },
   ];
+  if (isAdmin) pages.push({ key: 'users', label: 'Utilisateurs' });
 
   return (
     <>
@@ -71,6 +73,7 @@ function App() {
         {page === 'recipes' && <Recipes user={user} />}
         {page === 'ingredients' && <Ingredients user={user} />}
         {page === 'lists' && <ShoppingLists />}
+        {page === 'users' && isAdmin && <Users user={user} />}
       </main>
     </>
   );
