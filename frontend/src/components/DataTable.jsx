@@ -1,5 +1,5 @@
 // tableau reutilisable : on lui donne les colonnes, les lignes et les boutons
-export default function DataTable({ columns, rows, actions, emptyText = 'Aucun élément.' }) {
+export default function DataTable({ columns, rows, actions, rowClassName, emptyText = 'Aucun élément.' }) {
   if (!rows) return <p className="loading">Chargement...</p>;
   if (rows.length === 0) return <p className="empty">{emptyText}</p>;
 
@@ -15,7 +15,7 @@ export default function DataTable({ columns, rows, actions, emptyText = 'Aucun �
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr key={row.id}>
+          <tr key={row.id} className={rowClassName ? rowClassName(row) : ''}>
             {columns.map((column) => (
               <td key={column.key}>{column.render ? column.render(row) : row[column.key]}</td>
             ))}

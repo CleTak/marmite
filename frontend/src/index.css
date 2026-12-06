@@ -267,6 +267,11 @@ label.checkbox {
   margin-left: 6px;
 }
 
+.table tr.checked td {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
 .tag {
   font-size: 0.8rem;
   padding: 2px 8px;

@@ -127,7 +127,7 @@ export default function Ingredients({ user }) {
       />
 
       <ConfirmModal
-        message={toDelete && `Supprimer "${toDelete.name}" ? Il sera retiré de toutes les recettes.`}
+        message={toDelete && `Supprimer "${toDelete.name}" ? Il sera retiré de toutes les recettes et listes.`}
         onConfirm={handleDelete}
         onCancel={() => setToDelete(null)}
       />

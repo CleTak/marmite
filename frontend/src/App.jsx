@@ -4,6 +4,7 @@ import Button from './components/Button';
 import Login from './views/Login';
 import Recipes from './views/Recipes';
 import Ingredients from './views/Ingredients';
+import ShoppingLists from './views/ShoppingLists';
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token'));
@@ -42,6 +43,7 @@ function App() {
   const pages = [
     { key: 'recipes', label: 'Recettes' },
     { key: 'ingredients', label: 'Ingrédients' },
+    { key: 'lists', label: 'Mes listes' },
   ];
 
   return (
@@ -68,6 +70,7 @@ function App() {
       <main className="container">
         {page === 'recipes' && <Recipes user={user} />}
         {page === 'ingredients' && <Ingredients user={user} />}
+        {page === 'lists' && <ShoppingLists />}
       </main>
     </>
   );
