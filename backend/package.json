@@ -6,6 +6,7 @@
     "start": "node --env-file-if-exists=.env server.js",
     "dev": "node --env-file-if-exists=.env --watch server.js",
     "migrate": "node --env-file-if-exists=.env migration.js",
+    "seed": "node --env-file-if-exists=.env seed.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
