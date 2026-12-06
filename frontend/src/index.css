@@ -224,6 +224,10 @@ label.checkbox {
   border-radius: 6px;
 }
 
+.success {
+  color: var(--green);
+}
+
 .loading,
 .empty {
   color: var(--muted);
@@ -373,6 +377,12 @@ legend {
 
 .instructions {
   white-space: pre-line;
+}
+
+.add-to-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 /* modale de confirmation */
