@@ -428,3 +428,19 @@ legend {
 .login h2 {
   font-size: 1.3rem;
 }
+
+@media (max-width: 700px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .recipe-body {
+    grid-template-columns: 1fr;
+  }
+
+  .filters,
+  .inline-form {
+    flex-wrap: wrap;
+  }
+}
